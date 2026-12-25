@@ -12,9 +12,7 @@ import {
 import App from "./App";
 import "./AuthGate.css";
 
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/$/, "");
+const API_URL = "https://dailymart-pos.onrender.com";
 
 const AUTH_URL = `${API_URL}/api/auth`;
 
@@ -32,22 +30,21 @@ export default function AuthGate() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function request(endpoint, body) {
-    const response = await fetch(`${API}/${endpoint}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+ async function request(endpoint, body) {
+  const response = await fetch(`${AUTH_URL}/${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
 
-    const data = await response.json();
+  const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.message || "Something went wrong.");
-    }
-
-    return data;
+  if (!response.ok) {
+    throw new Error(data.message || "Something went wrong.");
   }
 
+  return data;
+}
   async function handleLogin(event) {
     event.preventDefault();
     setError("");
