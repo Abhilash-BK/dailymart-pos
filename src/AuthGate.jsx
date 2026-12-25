@@ -12,7 +12,11 @@ import {
 import App from "./App";
 import "./AuthGate.css";
 
-const API = "http://localhost:5000/api/auth";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/$/, "");
+
+const AUTH_URL = `${API_URL}/api/auth`;
 
 export default function AuthGate() {
   const [token, setToken] = useState(
